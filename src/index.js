@@ -1,4 +1,5 @@
 import "./styles.css";
+import { renderTasks } from "./taskView.js";
 
 let allTasks = [];
 let allProjects = [];
@@ -35,7 +36,7 @@ function Project(name) {
   }
   this.name = name;
   if (name === "Inbox") {
-    this.id = "Inbox";
+    this.id = "inbox";
   } else {
     this.id = crypto.randomUUID();
   }
@@ -50,10 +51,10 @@ function addProject(name) {
 addTask(
   "Finish JavaScript project",
   "Complete the task manager app and test all functions.",
-  "2026-10-30",
+  "2026-11-07",
   "high",
   false,
-  "Inbox",
+  "inbox",
 );
 
 addTask(
@@ -62,7 +63,7 @@ addTask(
   "2026-10-29",
   "low",
   false,
-  "Inbox",
+  "inbox",
 );
 
 addTask(
@@ -71,7 +72,7 @@ addTask(
   "2026-11-02",
   "low",
   false,
-  "Inbox",
+  "inbox",
 );
 
 addTask(
@@ -80,15 +81,20 @@ addTask(
   "2026-10-29",
   "medium",
   false,
-  "Inbox",
+  "inbox",
 );
 
-const taskSection = document.querySelector(".right-section");
-const taskList = document.createElement("ul");
-taskSection.appendChild(taskList);
+const inboxBtn = document.querySelector("#inbox");
+inboxBtn.classList.add("active");
 
-allTasks.forEach((t) => {
-  const li = document.createElement("li");
-  li.textContent = t.description;
-  taskList.appendChild(li);
-});
+document.querySelectorAll(".projectBtn").forEach((btn) =>
+  btn.addEventListener("click", () => {
+    document
+      .querySelectorAll(".projectBtn")
+      .forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderTasks(allTasks, btn.id);
+  }),
+);
+
+inboxBtn.click();
