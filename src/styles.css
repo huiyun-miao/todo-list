@@ -1,0 +1,14 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+}
+
+.left-section {
+  background-color: rgb(235, 232, 232);
+  height: 100vh;
+}
