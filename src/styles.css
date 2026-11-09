@@ -9,7 +9,7 @@ body {
   grid-template-columns: 1fr 2fr;
 }
 
-.left-section {
+.leftSection {
   background-color: rgb(235, 232, 232);
   height: 100vh;
 }
@@ -34,7 +34,7 @@ h2 {
   font-size: 20px;
 }
 
-.projectBtn {
+.viewBtn {
   background-color: rgb(235, 232, 232);
   border: none;
   border-radius: 50px;
@@ -43,6 +43,6 @@ h2 {
   font-weight: 700;
 }
 
-.projectBtn.active {
+.viewBtn.active {
   background-color: rgb(206, 206, 206);
 }
