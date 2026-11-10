@@ -3,8 +3,8 @@ import { isToday } from "date-fns";
 
 let allTasks = [];
 
-function getAllTask() {
-  return allTasks;
+function getAllTasks() {
+  return [...allTasks];
 }
 
 function addTask(title, description, dueDate, priority, projectId) {
@@ -14,13 +14,11 @@ function addTask(title, description, dueDate, priority, projectId) {
 }
 
 function filterTasks(allTasks, view) {
-  let tasks = [];
   if (view.type === "today") {
-    tasks = allTasks.filter((t) => isToday(t.dueDate));
+    return allTasks.filter((t) => isToday(t.dueDate));
   } else {
-    tasks = allTasks.filter((t) => t.projectId === view.projectId);
+    return allTasks.filter((t) => t.projectId === view.projectId);
   }
-  return tasks;
 }
 
 addTask(
@@ -42,11 +40,11 @@ addTask(
 addTask(
   "Clean the apartment",
   "Vacuum the floors and organize the desk.",
-  "2026-11-02",
+  "2026-11-10",
   "low",
   "inbox",
 );
 
 addTask("Exercise", "Go for a 30-minute run.", "2026-10-29", "medium", "inbox");
 
-export { getAllTask, addTask, filterTasks };
+export { getAllTasks, addTask, filterTasks };

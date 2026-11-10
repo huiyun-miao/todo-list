@@ -1,21 +1,15 @@
-import { renderNavigation, renderTasks } from "./render.js";
+import { renderApp } from "./render.js";
+import { getView, updateView } from "./projectManager.js";
 
 function initializeNavigationEvents() {
   document.querySelectorAll(".viewBtn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      let view;
       if (btn.id === "today") {
-        view = {
-          type: "today",
-        };
+        updateView({ type: "today" });
       } else {
-        view = {
-          type: "project",
-          projectId: btn.id,
-        };
+        updateView({ type: "project", projectId: btn.id });
       }
-      renderNavigation(view);
-      renderTasks(view);
+      renderApp(getView());
     });
   });
 }
