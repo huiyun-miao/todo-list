@@ -20,13 +20,57 @@
 
       <nav class="projects">
         <h2>Projects</h2>
-        <button id="addProject">+ Add project</button>
+        <button id="addProject">+ Add Project</button>
       </nav>
     </div>
 
     <div class="rightSection">
       <ul id="taskList"></ul>
-      <button id="addTask">+ Add task</button>
+      <button id="addTask">+ Add Task</button>
+
+      <dialog id="taskDialog">
+        <form id="taskForm">
+          <div>
+            <h2>Create New Task</h2>
+            <button
+              type="button"
+              aria-label="Close"
+              class="cancelTask closeBtn"
+            >
+              &times;
+            </button>
+          </div>
+
+          <div id="titleField" class="formField">
+            <label for="title">Task Title</label>
+            <input type="text" name="title" id="title" required />
+          </div>
+
+          <div id="descriptionField" class="formField">
+            <label for="description">Description</label>
+            <input type="text" name="description" id="description" />
+          </div>
+
+          <div id="dueDateField" class="formField">
+            <label for="dueDate">Due Date</label>
+            <input type="date" name="dueDate" id="dueDate" required />
+          </div>
+
+          <div id="priorityField" class="formField">
+            <label for="priority">Priority</label>
+            <select name="priority" id="priority">
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+
+          <div class="buttonField">
+            <button class="cancelTask cancelBtn" type="button">Cancel</button>
+            <button class="submitBtn" type="submit">Submit</button>
+          </div>
+        </form>
+      </dialog>
     </div>
   </body>
 </html>

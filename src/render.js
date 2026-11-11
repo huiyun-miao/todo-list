@@ -1,4 +1,5 @@
 import { getAllTasks, filterTasks } from "./taskManager.js";
+import { getView } from "./projectManager.js";
 
 function renderTasks(view) {
   const taskList = document.querySelector("#taskList");
@@ -18,9 +19,23 @@ function renderNavigation(view) {
   });
 }
 
+function renderAddTaskForm() {
+  const dueDateInput = document.querySelector("#dueDate");
+  const dueDateField = document.querySelector("#dueDateField");
+
+  const today = new Date();
+  dueDateInput.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+
+  if (getView().type === "today") {
+    dueDateField.style.display = "none";
+  } else {
+    dueDateField.style.display = "";
+  }
+}
+
 function renderApp(view) {
   renderNavigation(view);
   renderTasks(view);
 }
 
-export { renderNavigation, renderTasks, renderApp };
+export { renderNavigation, renderTasks, renderApp, renderAddTaskForm };

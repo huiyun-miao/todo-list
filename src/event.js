@@ -1,5 +1,6 @@
-import { renderApp } from "./render.js";
+import { renderApp, renderAddTaskForm } from "./render.js";
 import { getView, updateView } from "./projectManager.js";
+import { addTask, getAllTasks } from "./taskManager.js";
 
 function initializeNavigationEvents() {
   document.querySelectorAll(".viewBtn").forEach((btn) => {
@@ -14,8 +15,49 @@ function initializeNavigationEvents() {
   });
 }
 
+function initializeAddTaskEvents() {
+  const taskDialog = document.querySelector("#taskDialog");
+  const addTaskBtn = document.querySelector("#addTask");
+  const taskForm = document.querySelector("#taskForm");
+  const cancelTaskBtns = document.querySelectorAll(".cancelTask");
+
+  addTaskBtn.addEventListener("click", () => {
+    renderAddTaskForm();
+    taskDialog.showModal();
+  });
+
+  cancelTaskBtns.forEach((b) => {
+    b.addEventListener("click", () => {
+      taskForm.reset();
+      taskDialog.close();
+    });
+  });
+
+  taskForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(taskForm);
+    const title = formData.get("title");
+    const description = formData.get("description");
+    const dueDate = formData.get("dueDate");
+    const priority = formData.get("priority");
+    const currentView = getView();
+    const projectId =
+      currentView.type === "today" ? "inbox" : currentView.projectId;
+
+    addTask(title, description, dueDate, priority, projectId);
+
+    renderApp(currentView);
+    console.log(getAllTasks());
+
+    taskForm.reset();
+    taskDialog.close();
+  });
+}
+
 function initializeEvents() {
   initializeNavigationEvents();
+  initializeAddTaskEvents();
 }
 
 export { initializeEvents };
