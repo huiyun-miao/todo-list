@@ -9,6 +9,8 @@ body {
   grid-template-columns: 1fr 2fr;
 }
 
+/* Left section */
+
 .leftSection {
   background-color: rgb(235, 232, 232);
   height: 100vh;
@@ -36,6 +38,13 @@ h2 {
 
 .viewBtn {
   background-color: rgb(235, 232, 232);
+}
+
+.viewBtn,
+#addTask,
+#addProject,
+.cancelBtn,
+.submitBtn {
   border: none;
   border-radius: 50px;
   height: 50px;
@@ -43,6 +52,115 @@ h2 {
   font-weight: 700;
 }
 
-.viewBtn.active {
+.viewBtn.active,
+#addProject {
+  background-color: rgb(206, 206, 206);
+}
+
+/* Add todo form */
+
+.formField {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Todo list */
+
+#todoList {
+  padding: 5%;
+}
+
+.todoItem {
+  list-style: none;
+  margin-bottom: 20px;
+}
+
+.todoCheckbox {
+  margin-right: 10px;
+}
+
+#addTask {
+  position: fixed;
+  bottom: 50px;
+  right: 50px;
+  width: 120px;
+}
+
+#addProject {
+  width: 140px;
+}
+
+#addProject:hover,
+#addProject:active {
+  background-color: rgb(184, 184, 184);
+}
+
+/* Add task form */
+
+#addTaskDialog {
+  padding: 50px;
+  margin: auto;
+  border-style: none;
+  border-radius: 10px;
+  min-width: 300px;
+}
+
+.formHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.formHeader h2 {
+  margin: 0;
+}
+
+.closeBtn {
+  background: transparent;
+  border: none;
+  color: rgb(150, 150, 150);
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.closeBtn:hover,
+.closeBtn:active {
+  color: rgb(95, 95, 95);
+}
+
+.formField {
+  margin-bottom: 25px;
+}
+
+.formField label {
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.formField input,
+.formField select {
+  font-family: Roboto, sans-serif;
+  padding: 5px;
+}
+
+.buttonField {
+  display: flex;
+  justify-content: end;
+  gap: 20px;
+}
+
+.cancelBtn,
+.submitBtn {
+  width: 100px;
+}
+
+#addTask:active,
+#addTask:hover,
+.cancelBtn:active,
+.cancelBtn:hover,
+.submitBtn:active,
+.submitBtn:hover {
   background-color: rgb(206, 206, 206);
 }

@@ -16,24 +16,24 @@ function initializeNavigationEvents() {
 }
 
 function initializeAddTaskEvents() {
-  const taskDialog = document.querySelector("#taskDialog");
+  const addTaskDialog = document.querySelector("#addTaskDialog");
   const addTaskBtn = document.querySelector("#addTask");
-  const taskForm = document.querySelector("#taskForm");
+  const addTaskForm = document.querySelector("#addTaskForm");
   const cancelTaskBtns = document.querySelectorAll(".cancelTask");
 
   addTaskBtn.addEventListener("click", () => {
     renderAddTaskForm();
-    taskDialog.showModal();
+    addTaskDialog.showModal();
   });
 
   cancelTaskBtns.forEach((b) => {
     b.addEventListener("click", () => {
-      taskForm.reset();
-      taskDialog.close();
+      addTaskForm.reset();
+      addTaskDialog.close();
     });
   });
 
-  taskForm.addEventListener("submit", (e) => {
+  addTaskForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
     const formData = new FormData(taskForm);

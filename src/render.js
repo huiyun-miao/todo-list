@@ -2,12 +2,25 @@ import { getAllTasks, filterTasks } from "./taskManager.js";
 import { getView } from "./projectManager.js";
 
 function renderTasks(view) {
-  const taskList = document.querySelector("#taskList");
-  taskList.textContent = "";
+  const todoList = document.querySelector("#todoList");
+  todoList.textContent = "";
   filterTasks(getAllTasks(), view).forEach((t) => {
     const li = document.createElement("li");
-    li.textContent = t.title;
-    taskList.appendChild(li);
+    li.classList.add("todoItem");
+
+    const label = document.createElement("label");
+
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.classList.add("todoCheckbox");
+
+    const span = document.createElement("span");
+    span.classList.add("todoText");
+    span.textContent = t.title;
+
+    label.append(input, span);
+    li.appendChild(label);
+    todoList.appendChild(li);
   });
 }
 
