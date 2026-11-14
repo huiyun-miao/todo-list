@@ -164,3 +164,21 @@ h2 {
 .submitBtn:hover {
   background-color: rgb(206, 206, 206);
 }
+
+.todoItem label {
+  display: flex;
+  align-items: center;
+}
+
+.deleteTaskBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-style: none;
+  background-color: transparent;
+}
+
+.deleteTaskBtn svg {
+  height: 24px;
+  width: 24px;
+}

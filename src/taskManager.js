@@ -21,30 +21,34 @@ function filterTasks(allTasks, view) {
   }
 }
 
-addTask(
-  "Finish JavaScript project",
-  "Complete the task manager app and test all functions.",
-  "2026-11-09",
-  "high",
-  "inbox",
-);
+function deleteTask(id) {
+  allTasks = allTasks.filter((task) => task.id !== id);
+}
 
-addTask(
-  "Buy groceries",
-  "Buy milk, eggs, bread, and vegetables.",
-  "2026-10-29",
-  "low",
-  "inbox",
-);
+// addTask(
+//   "Finish JavaScript project",
+//   "Complete the task manager app and test all functions.",
+//   "2026-11-09",
+//   "high",
+//   "inbox",
+// );
 
-addTask(
-  "Clean the apartment",
-  "Vacuum the floors and organize the desk.",
-  "2026-11-10",
-  "low",
-  "inbox",
-);
+// addTask(
+//   "Buy groceries",
+//   "Buy milk, eggs, bread, and vegetables.",
+//   "2026-10-29",
+//   "low",
+//   "inbox",
+// );
 
-addTask("Exercise", "Go for a 30-minute run.", "2026-10-29", "medium", "inbox");
+// addTask(
+//   "Clean the apartment",
+//   "Vacuum the floors and organize the desk.",
+//   "2026-11-10",
+//   "low",
+//   "inbox",
+// );
 
-export { getAllTasks, addTask, filterTasks };
+// addTask("Exercise", "Go for a 30-minute run.", "2026-10-29", "medium", "inbox");
+
+export { getAllTasks, addTask, filterTasks, deleteTask };

@@ -1,6 +1,6 @@
-import { renderApp, renderAddTaskForm } from "./render.js";
+import { renderApp, renderAddTaskForm, removeTaskElement } from "./render.js";
 import { getView, updateView } from "./projectManager.js";
-import { addTask, getAllTasks } from "./taskManager.js";
+import { addTask, getAllTasks, deleteTask } from "./taskManager.js";
 
 function initializeNavigationEvents() {
   document.querySelectorAll(".viewBtn").forEach((btn) => {
@@ -36,7 +36,7 @@ function initializeAddTaskEvents() {
   addTaskForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    const formData = new FormData(taskForm);
+    const formData = new FormData(addTaskForm);
     const title = formData.get("title");
     const description = formData.get("description");
     const dueDate = formData.get("dueDate");
@@ -48,10 +48,16 @@ function initializeAddTaskEvents() {
     addTask(title, description, dueDate, priority, projectId);
 
     renderApp(currentView);
-    console.log(getAllTasks());
 
-    taskForm.reset();
-    taskDialog.close();
+    addTaskForm.reset();
+    addTaskDialog.close();
+  });
+}
+
+function initializeDeleteTaskEvent(btn) {
+  btn.addEventListener("click", () => {
+    removeTaskElement(btn.id);
+    deleteTask(btn.id);
   });
 }
 
@@ -60,4 +66,4 @@ function initializeEvents() {
   initializeAddTaskEvents();
 }
 
-export { initializeEvents };
+export { initializeEvents, initializeDeleteTaskEvent };
