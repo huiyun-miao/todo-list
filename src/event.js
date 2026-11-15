@@ -56,8 +56,9 @@ function initializeAddTaskEvents() {
 
 function initializeDeleteTaskEvent(btn) {
   btn.addEventListener("click", () => {
-    removeTaskElement(btn.id);
-    deleteTask(btn.id);
+    const id = btn.closest("li").id;
+    removeTaskElement(id);
+    deleteTask(id);
   });
 }
 

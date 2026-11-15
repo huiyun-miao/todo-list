@@ -32,6 +32,7 @@ function renderTasks(view) {
   filterTasks(getAllTasks(), view).forEach((t) => {
     const li = document.createElement("li");
     li.classList.add("todoItem");
+    li.id = t.id;
 
     const label = document.createElement("label");
 
@@ -45,7 +46,6 @@ function renderTasks(view) {
 
     const deleteTaskBtn = document.createElement("button");
     deleteTaskBtn.classList.add("deleteTaskBtn");
-    deleteTaskBtn.id = t.id;
     initializeDeleteTaskEvent(deleteTaskBtn);
 
     deleteTaskBtn.appendChild(deleteIcon());
@@ -78,8 +78,8 @@ function renderAddTaskForm() {
   }
 }
 
-function removeTaskElement(id) {
-  document.getElementById(id).closest("li").remove();
+function removeTaskElement(taskId) {
+  document.getElementById(taskId).remove();
 }
 
 function renderApp(view) {
