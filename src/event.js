@@ -1,6 +1,12 @@
 import { renderApp, renderTaskForm, removeTaskElement } from "./render.js";
 import { getView, updateView } from "./projectManager.js";
-import { addTask, getAllTasks, deleteTask } from "./taskManager.js";
+import {
+  addTask,
+  deleteTask,
+  editTask,
+  getTaskFormState,
+  updateTaskFormState,
+} from "./taskManager.js";
 
 function initializeNavigationEvents() {
   document.querySelectorAll(".viewBtn").forEach((btn) => {
@@ -15,16 +21,42 @@ function initializeNavigationEvents() {
   });
 }
 
-function initializeAddTaskEvents() {
-  const taskDialog = document.querySelector("#taskDialog");
-  const addTaskBtn = document.querySelector("#addTask");
+function handleTaskSubmit(e) {
+  e.preventDefault();
+
+  const taskForm = document.querySelector("#taskForm");
+  const taskFormState = getTaskFormState();
+  const formData = new FormData(taskForm);
+  const title = formData.get("title");
+  const description = formData.get("description");
+  const dueDate = formData.get("dueDate");
+  const priority = formData.get("priority");
+  const currentView = getView();
+
+  if (taskFormState.mode === "add") {
+    const projectId =
+      currentView.type === "today" ? "inbox" : currentView.projectId;
+    addTask(title, description, dueDate, priority, projectId);
+  } else {
+    editTask(
+      taskFormState.currentTask.id,
+      title,
+      description,
+      dueDate,
+      priority,
+    );
+  }
+
+  renderApp(currentView);
+  taskForm.reset();
+  taskDialog.close();
+}
+
+function initializeTaskDialog() {
   const taskForm = document.querySelector("#taskForm");
   const cancelTaskBtns = document.querySelectorAll(".cancelTask");
 
-  addTaskBtn.addEventListener("click", () => {
-    renderTaskForm("add");
-    taskDialog.showModal();
-  });
+  taskForm.addEventListener("submit", handleTaskSubmit);
 
   cancelTaskBtns.forEach((b) => {
     b.addEventListener("click", () => {
@@ -32,25 +64,26 @@ function initializeAddTaskEvents() {
       taskDialog.close();
     });
   });
+}
 
-  taskForm.addEventListener("submit", (e) => {
-    e.preventDefault();
+function initializeAddTaskEvent() {
+  const addTaskBtn = document.querySelector("#addTask");
+  const taskDialog = document.querySelector("#taskDialog");
 
-    const formData = new FormData(taskForm);
-    const title = formData.get("title");
-    const description = formData.get("description");
-    const dueDate = formData.get("dueDate");
-    const priority = formData.get("priority");
-    const currentView = getView();
-    const projectId =
-      currentView.type === "today" ? "inbox" : currentView.projectId;
+  addTaskBtn.addEventListener("click", () => {
+    updateTaskFormState({ mode: "add" });
+    renderTaskForm(getTaskFormState());
+    taskDialog.showModal();
+  });
+}
 
-    addTask(title, description, dueDate, priority, projectId);
+function initializeEditTaskEvent(editTaskBtn, task) {
+  const taskDialog = document.querySelector("#taskDialog");
 
-    renderApp(currentView);
-
-    taskForm.reset();
-    taskDialog.close();
+  editTaskBtn.addEventListener("click", () => {
+    updateTaskFormState({ mode: "edit", currentTask: task });
+    renderTaskForm(getTaskFormState());
+    taskDialog.showModal();
   });
 }
 
@@ -64,7 +97,8 @@ function initializeDeleteTaskEvent(btn) {
 
 function initializeEvents() {
   initializeNavigationEvents();
-  initializeAddTaskEvents();
+  initializeAddTaskEvent();
+  initializeTaskDialog();
 }
 
-export { initializeEvents, initializeDeleteTaskEvent };
+export { initializeEvents, initializeDeleteTaskEvent, initializeEditTaskEvent };

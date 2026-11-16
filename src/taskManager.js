@@ -2,6 +2,10 @@ import Task from "./task.js";
 import { isToday } from "date-fns";
 
 let allTasks = [];
+let taskFormState = {
+  mode: "add",
+  currentTask: null,
+};
 
 function getAllTasks() {
   return [...allTasks];
@@ -21,8 +25,27 @@ function filterTasks(allTasks, view) {
   }
 }
 
-function deleteTask(id) {
-  allTasks = allTasks.filter((task) => task.id !== id);
+function deleteTask(taskId) {
+  allTasks = allTasks.filter((task) => task.id !== taskId);
+}
+
+function editTask(taskId, title, description, dueDate, priority) {
+  const task = allTasks.find((task) => task.id === taskId);
+  task.title = title;
+  task.description = description;
+  task.dueDate = new Date(dueDate);
+  task.priority = priority;
+}
+
+function getTaskFormState() {
+  return taskFormState;
+}
+
+function updateTaskFormState({ mode, currentTask = null }) {
+  taskFormState = {
+    mode,
+    currentTask,
+  };
 }
 
 // addTask(
@@ -51,4 +74,12 @@ function deleteTask(id) {
 
 // addTask("Exercise", "Go for a 30-minute run.", "2026-10-29", "medium", "inbox");
 
-export { getAllTasks, addTask, filterTasks, deleteTask };
+export {
+  getAllTasks,
+  addTask,
+  filterTasks,
+  deleteTask,
+  editTask,
+  getTaskFormState,
+  updateTaskFormState,
+};

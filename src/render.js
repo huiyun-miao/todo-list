@@ -1,6 +1,6 @@
 import { getAllTasks, filterTasks } from "./taskManager.js";
 import { getView } from "./projectManager.js";
-import { initializeDeleteTaskEvent } from "./event.js";
+import { initializeDeleteTaskEvent, initializeEditTaskEvent } from "./event.js";
 
 function createIcon(pathData) {
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -29,10 +29,10 @@ const editIcon = () =>
 function renderTasks(view) {
   const todoList = document.querySelector("#todoList");
   todoList.textContent = "";
-  filterTasks(getAllTasks(), view).forEach((t) => {
+  filterTasks(getAllTasks(), view).forEach((task) => {
     const li = document.createElement("li");
     li.classList.add("todoItem");
-    li.id = t.id;
+    li.id = task.id;
 
     const label = document.createElement("label");
 
@@ -42,11 +42,11 @@ function renderTasks(view) {
 
     const span = document.createElement("span");
     span.classList.add("todoText");
-    span.textContent = t.title;
+    span.textContent = task.title;
 
     const editTaskBtn = document.createElement("button");
     editTaskBtn.classList.add("editTaskBtn");
-    // initializeEditTaskEvent(editTaskBtn);
+    initializeEditTaskEvent(editTaskBtn, task);
 
     editTaskBtn.appendChild(editIcon());
 
@@ -70,22 +70,33 @@ function renderNavigation(view) {
   });
 }
 
-function renderTaskForm(mode, task = null) {
-  if (mode === "edit") {
-    document.querySelector("#taskFormHeader").textContent = "Edit Task";
-  }
-
+function renderTaskForm(taskFormState) {
   const dueDateInput = document.querySelector("#dueDate");
-  const dueDateField = document.querySelector("#dueDateField");
+  let dueDate = new Date();
 
-  const today = new Date();
-  dueDateInput.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  if (taskFormState.mode === "edit") {
+    document.querySelector("#taskFormHeader").textContent = "Edit Task";
 
-  if (getView().type === "today") {
-    dueDateField.style.display = "none";
+    const currentTask = taskFormState.currentTask;
+    const titleInput = document.querySelector("#title");
+    const descriptionInput = document.querySelector("#description");
+    const prioritySelect = document.querySelector("#priority");
+
+    titleInput.value = currentTask.title;
+    descriptionInput.value = currentTask.description;
+    prioritySelect.value = currentTask.priority;
+    dueDate = currentTask.dueDate;
   } else {
-    dueDateField.style.display = "";
+    const dueDateField = document.querySelector("#dueDateField");
+
+    if (getView().type === "today") {
+      dueDateField.style.display = "none";
+    } else {
+      dueDateField.style.display = "";
+    }
   }
+
+  dueDateInput.value = `${dueDate.getFullYear()}-${String(dueDate.getMonth() + 1).padStart(2, "0")}-${String(dueDate.getDate()).padStart(2, "0")}`;
 }
 
 function removeTaskElement(taskId) {
