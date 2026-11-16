@@ -1,4 +1,4 @@
-import { renderApp, renderAddTaskForm, removeTaskElement } from "./render.js";
+import { renderApp, renderTaskForm, removeTaskElement } from "./render.js";
 import { getView, updateView } from "./projectManager.js";
 import { addTask, getAllTasks, deleteTask } from "./taskManager.js";
 
@@ -16,27 +16,27 @@ function initializeNavigationEvents() {
 }
 
 function initializeAddTaskEvents() {
-  const addTaskDialog = document.querySelector("#addTaskDialog");
+  const taskDialog = document.querySelector("#taskDialog");
   const addTaskBtn = document.querySelector("#addTask");
-  const addTaskForm = document.querySelector("#addTaskForm");
+  const taskForm = document.querySelector("#taskForm");
   const cancelTaskBtns = document.querySelectorAll(".cancelTask");
 
   addTaskBtn.addEventListener("click", () => {
-    renderAddTaskForm();
-    addTaskDialog.showModal();
+    renderTaskForm("add");
+    taskDialog.showModal();
   });
 
   cancelTaskBtns.forEach((b) => {
     b.addEventListener("click", () => {
-      addTaskForm.reset();
-      addTaskDialog.close();
+      taskForm.reset();
+      taskDialog.close();
     });
   });
 
-  addTaskForm.addEventListener("submit", (e) => {
+  taskForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    const formData = new FormData(addTaskForm);
+    const formData = new FormData(taskForm);
     const title = formData.get("title");
     const description = formData.get("description");
     const dueDate = formData.get("dueDate");
@@ -49,8 +49,8 @@ function initializeAddTaskEvents() {
 
     renderApp(currentView);
 
-    addTaskForm.reset();
-    addTaskDialog.close();
+    taskForm.reset();
+    taskDialog.close();
   });
 }
 

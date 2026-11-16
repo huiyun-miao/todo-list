@@ -95,9 +95,9 @@ h2 {
   background-color: rgb(184, 184, 184);
 }
 
-/* Add task form */
+/* Task form */
 
-#addTaskDialog {
+#taskDialog {
   padding: 50px;
   margin: auto;
   border-style: none;
@@ -112,7 +112,7 @@ h2 {
   margin-bottom: 25px;
 }
 
-.formHeader h2 {
+#taskFormHeader {
   margin: 0;
 }
 
@@ -165,12 +165,15 @@ h2 {
   background-color: rgb(206, 206, 206);
 }
 
+/* To do item */
+
 .todoItem label {
   display: flex;
   align-items: center;
 }
 
-.deleteTaskBtn {
+.deleteTaskBtn,
+.editTaskBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -178,7 +181,8 @@ h2 {
   background-color: transparent;
 }
 
-.deleteTaskBtn svg {
+.deleteTaskBtn svg,
+.editTaskBtn svg {
   height: 24px;
   width: 24px;
 }

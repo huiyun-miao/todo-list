@@ -23,7 +23,7 @@ const deleteIcon = () =>
 
 const editIcon = () =>
   createIcon(
-    "M10 21H5C3.89 21 3 20.11 3 19V5C3 3.89 3.89 3 5 3H19C20.11 3 21 3.89 21 5V10.33C20.7 10.21 20.37 10.14 20.04 10.14C19.67 10.14 19.32 10.22 19 10.37V5H5V19H10.11L10 19.11V21M7 9H17V7H7V9M7 17H12.11L14 15.12V15H7V17M7 13H16.12L17 12.12V11H7V13M21.7 13.58L20.42 12.3C20.21 12.09 19.86 12.09 19.65 12.3L18.65 13.3L20.7 15.35L21.7 14.35C21.91 14.14 21.91 13.79 21.7 13.58M12 22H14.06L20.11 15.93L18.06 13.88L12 19.94V22Z",
+    "M18.13 12L19.39 10.74C19.83 10.3 20.39 10.06 21 10V9L15 3H5C3.89 3 3 3.89 3 5V19C3 20.1 3.89 21 5 21H11V19.13L11.13 19H5V5H12V12H18.13M14 4.5L19.5 10H14V4.5M19.13 13.83L21.17 15.87L15.04 22H13V19.96L19.13 13.83M22.85 14.19L21.87 15.17L19.83 13.13L20.81 12.15C21 11.95 21.33 11.95 21.53 12.15L22.85 13.47C23.05 13.67 23.05 14 22.85 14.19Z",
   );
 
 function renderTasks(view) {
@@ -44,13 +44,19 @@ function renderTasks(view) {
     span.classList.add("todoText");
     span.textContent = t.title;
 
+    const editTaskBtn = document.createElement("button");
+    editTaskBtn.classList.add("editTaskBtn");
+    // initializeEditTaskEvent(editTaskBtn);
+
+    editTaskBtn.appendChild(editIcon());
+
     const deleteTaskBtn = document.createElement("button");
     deleteTaskBtn.classList.add("deleteTaskBtn");
     initializeDeleteTaskEvent(deleteTaskBtn);
 
     deleteTaskBtn.appendChild(deleteIcon());
 
-    label.append(input, span, deleteTaskBtn);
+    label.append(input, span, editTaskBtn, deleteTaskBtn);
     li.appendChild(label);
     todoList.appendChild(li);
   });
@@ -64,7 +70,11 @@ function renderNavigation(view) {
   });
 }
 
-function renderAddTaskForm() {
+function renderTaskForm(mode, task = null) {
+  if (mode === "edit") {
+    document.querySelector("#taskFormHeader").textContent = "Edit Task";
+  }
+
   const dueDateInput = document.querySelector("#dueDate");
   const dueDateField = document.querySelector("#dueDateField");
 
@@ -91,6 +101,6 @@ export {
   renderNavigation,
   renderTasks,
   renderApp,
-  renderAddTaskForm,
+  renderTaskForm,
   removeTaskElement,
 };
