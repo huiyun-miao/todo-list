@@ -6,6 +6,7 @@ import {
   editTask,
   getTaskFormState,
   updateTaskFormState,
+  checkTask,
 } from "./taskManager.js";
 
 function initializeNavigationEvents() {
@@ -95,10 +96,22 @@ function initializeDeleteTaskEvent(btn) {
   });
 }
 
+function handleTaskCheckbox(checkbox, taskId) {
+  checkbox.addEventListener("change", (event) => {
+    const isChecked = event.target.checked;
+    checkTask(taskId, isChecked);
+  });
+}
+
 function initializeEvents() {
   initializeNavigationEvents();
   initializeAddTaskEvent();
   initializeTaskDialog();
 }
 
-export { initializeEvents, initializeDeleteTaskEvent, initializeEditTaskEvent };
+export {
+  initializeEvents,
+  initializeDeleteTaskEvent,
+  initializeEditTaskEvent,
+  handleTaskCheckbox,
+};

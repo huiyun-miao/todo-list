@@ -1,6 +1,10 @@
 import { getAllTasks, filterTasks } from "./taskManager.js";
 import { getView } from "./projectManager.js";
-import { initializeDeleteTaskEvent, initializeEditTaskEvent } from "./event.js";
+import {
+  initializeDeleteTaskEvent,
+  initializeEditTaskEvent,
+  handleTaskCheckbox,
+} from "./event.js";
 
 function createIcon(pathData) {
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -35,15 +39,20 @@ function renderTasks(view) {
     li.id = task.id;
 
     const label = document.createElement("label");
+    label.classList.add("todoCheckbox");
 
     const input = document.createElement("input");
     input.type = "checkbox";
-    input.classList.add("todoCheckbox");
+    input.checked = task.completed;
+    handleTaskCheckbox(input, task.id);
 
     const span = document.createElement("span");
     span.classList.add("todoText");
     span.textContent = task.title;
 
+    label.append(input, span);
+
+    const div = document.createElement("div");
     const editTaskBtn = document.createElement("button");
     editTaskBtn.classList.add("editTaskBtn");
     initializeEditTaskEvent(editTaskBtn, task);
@@ -56,8 +65,8 @@ function renderTasks(view) {
 
     deleteTaskBtn.appendChild(deleteIcon());
 
-    label.append(input, span, editTaskBtn, deleteTaskBtn);
-    li.appendChild(label);
+    div.append(editTaskBtn, deleteTaskBtn);
+    li.append(label, div);
     todoList.appendChild(li);
   });
 }

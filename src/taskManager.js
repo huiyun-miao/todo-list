@@ -48,6 +48,11 @@ function updateTaskFormState({ mode, currentTask = null }) {
   };
 }
 
+function checkTask(taskId, isChecked) {
+  const task = allTasks.find((task) => task.id === taskId);
+  task.completed = isChecked;
+}
+
 // addTask(
 //   "Finish JavaScript project",
 //   "Complete the task manager app and test all functions.",
@@ -82,4 +87,5 @@ export {
   editTask,
   getTaskFormState,
   updateTaskFormState,
+  checkTask,
 };

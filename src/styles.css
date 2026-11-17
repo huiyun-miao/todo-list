@@ -75,10 +75,6 @@ h2 {
   margin-bottom: 20px;
 }
 
-.todoCheckbox {
-  margin-right: 10px;
-}
-
 #addTask {
   position: fixed;
   bottom: 50px;
@@ -167,9 +163,17 @@ h2 {
 
 /* To do item */
 
-.todoItem label {
+.todoItem {
+  margin-right: 250px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.todoItem label,
+.todoItem div {
   display: flex;
   align-items: center;
+  gap: 10px;
 }
 
 .deleteTaskBtn,
@@ -185,4 +189,20 @@ h2 {
 .editTaskBtn svg {
   height: 24px;
   width: 24px;
+  fill: gray;
+}
+
+.deleteTaskBtn:hover svg,
+.editTaskBtn:hover svg {
+  fill: black;
+}
+
+.deleteTaskBtn:active svg,
+.editTaskBtn:active svg {
+  fill: black;
+}
+
+.todoCheckbox input:checked + .todoText {
+  text-decoration: line-through;
+  color: gray;
 }
