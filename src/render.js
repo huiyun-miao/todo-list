@@ -1,5 +1,5 @@
 import { getAllTasks, filterTasks } from "./taskManager.js";
-import { getView } from "./projectManager.js";
+import { getView, getAllProjects } from "./projectManager.js";
 import {
   initializeDeleteTaskEvent,
   initializeEditTaskEvent,
@@ -72,6 +72,19 @@ function renderTasks(view) {
 }
 
 function renderNavigation(view) {
+  const projectList = document.querySelector("#projectList");
+  projectList.textContent = "";
+
+  getAllProjects()
+    .filter((p) => p.id !== "inbox")
+    .forEach((project) => {
+      const projectBtn = document.createElement("button");
+      projectBtn.classList.add("viewBtn");
+      projectBtn.id = project.id;
+      projectBtn.textContent = project.name;
+      projectList.appendChild(projectBtn);
+    });
+
   document.querySelectorAll(".viewBtn").forEach((btn) => {
     const isActive =
       view.type === "today" ? view.type === btn.id : view.projectId === btn.id;

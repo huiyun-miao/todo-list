@@ -1,5 +1,5 @@
 import { renderApp, renderTaskForm, removeTaskElement } from "./render.js";
-import { getView, updateView } from "./projectManager.js";
+import { getView, updateView, addProject } from "./projectManager.js";
 import {
   addTask,
   deleteTask,
@@ -26,6 +26,7 @@ function handleTaskSubmit(e) {
   e.preventDefault();
 
   const taskForm = document.querySelector("#taskForm");
+  const taskDialog = document.querySelector("#taskDialog");
   const taskFormState = getTaskFormState();
   const formData = new FormData(taskForm);
   const title = formData.get("title");
@@ -104,11 +105,27 @@ function handleTaskCheckbox(checkbox, taskId) {
   });
 }
 
+function handleProjectSubmit(e) {
+  e.preventDefault();
+
+  const projectForm = document.querySelector("#projectForm");
+  const projectDialog = document.querySelector("#projectDialog");
+  const formData = new FormData(projectForm);
+  const projectTitle = formData.get("projectTitle");
+
+  addProject(projectTitle);
+
+  renderApp(getView());
+  projectForm.reset();
+  projectDialog.close();
+}
+
 function initializeProjectDialog() {
   const projectForm = document.querySelector("#projectForm");
+  const projectDialog = document.querySelector("#projectDialog");
   const cancelProjectBtns = document.querySelectorAll(".cancelProject");
 
-  // projectForm.addEventListener("submit", handleProjectSubmit);
+  projectForm.addEventListener("submit", handleProjectSubmit);
 
   cancelProjectBtns.forEach((b) => {
     b.addEventListener("click", () => {

@@ -31,6 +31,11 @@ h1 {
   padding: 8% 10% 0 10%;
 }
 
+#projectList {
+  display: flex;
+  flex-direction: column;
+}
+
 h2 {
   font-size: 20px;
 }
@@ -42,6 +47,10 @@ h2 {
 .viewBtn {
   background-color: rgb(235, 232, 232);
 }
+
+/* .viewBtn {
+  background-color: rgb(98, 40, 40);
+} */
 
 .viewBtn,
 #addTask,
