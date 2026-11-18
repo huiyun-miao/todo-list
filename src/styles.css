@@ -32,8 +32,11 @@ h1 {
 }
 
 h2 {
-  margin-bottom: 20px;
   font-size: 20px;
+}
+
+.home h2 {
+  margin-bottom: 20px;
 }
 
 .viewBtn {
@@ -55,13 +58,6 @@ h2 {
 .viewBtn.active,
 #addProject {
   background-color: rgb(206, 206, 206);
-}
-
-/* Add todo form */
-
-.formField {
-  display: flex;
-  flex-direction: column;
 }
 
 /* Todo list */
@@ -92,8 +88,10 @@ h2 {
 }
 
 /* Task form */
+/* Project form */
 
-#taskDialog {
+#taskDialog,
+#projectDialog {
   padding: 50px;
   margin: auto;
   border-style: none;
@@ -108,7 +106,7 @@ h2 {
   margin-bottom: 25px;
 }
 
-#taskFormHeader {
+.formHeader h2 {
   margin: 0;
 }
 
@@ -126,6 +124,8 @@ h2 {
 }
 
 .formField {
+  display: flex;
+  flex-direction: column;
   margin-bottom: 25px;
 }
 
@@ -205,4 +205,13 @@ h2 {
 .todoCheckbox input:checked + .todoText {
   text-decoration: line-through;
   color: gray;
+}
+
+/* Project nav */
+
+.projects div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
 }

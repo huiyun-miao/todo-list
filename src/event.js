@@ -55,6 +55,7 @@ function handleTaskSubmit(e) {
 
 function initializeTaskDialog() {
   const taskForm = document.querySelector("#taskForm");
+  const taskDialog = document.querySelector("#taskDialog");
   const cancelTaskBtns = document.querySelectorAll(".cancelTask");
 
   taskForm.addEventListener("submit", handleTaskSubmit);
@@ -103,10 +104,35 @@ function handleTaskCheckbox(checkbox, taskId) {
   });
 }
 
+function initializeProjectDialog() {
+  const projectForm = document.querySelector("#projectForm");
+  const cancelProjectBtns = document.querySelectorAll(".cancelProject");
+
+  // projectForm.addEventListener("submit", handleProjectSubmit);
+
+  cancelProjectBtns.forEach((b) => {
+    b.addEventListener("click", () => {
+      projectForm.reset();
+      projectDialog.close();
+    });
+  });
+}
+
+function initializeAddProjectEvent() {
+  const addProjectBtn = document.querySelector("#addProject");
+  const projectDialog = document.querySelector("#projectDialog");
+
+  addProjectBtn.addEventListener("click", () => {
+    projectDialog.showModal();
+  });
+}
+
 function initializeEvents() {
   initializeNavigationEvents();
   initializeAddTaskEvent();
   initializeTaskDialog();
+  initializeAddProjectEvent();
+  initializeProjectDialog();
 }
 
 export {
