@@ -36,6 +36,10 @@ h1 {
   flex-direction: column;
 }
 
+#projectList div {
+  width: 100%;
+}
+
 h2 {
   font-size: 20px;
 }
@@ -45,12 +49,11 @@ h2 {
 }
 
 .viewBtn {
+  display: flex;
+  padding-left: 50px;
+  align-items: center;
   background-color: rgb(235, 232, 232);
 }
-
-/* .viewBtn {
-  background-color: rgb(98, 40, 40);
-} */
 
 .viewBtn,
 #addTask,
@@ -218,7 +221,7 @@ h2 {
 
 /* Project nav */
 
-.projects div {
+.projects > div:first-child {
   display: flex;
   justify-content: space-between;
   align-items: center;

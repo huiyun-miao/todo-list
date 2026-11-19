@@ -78,11 +78,15 @@ function renderNavigation(view) {
   getAllProjects()
     .filter((p) => p.id !== "inbox")
     .forEach((project) => {
-      const projectBtn = document.createElement("button");
-      projectBtn.classList.add("viewBtn");
-      projectBtn.id = project.id;
-      projectBtn.textContent = project.name;
-      projectList.appendChild(projectBtn);
+      const projectDiv = document.createElement("div");
+      projectDiv.classList.add("viewBtn");
+      projectDiv.id = project.id;
+
+      const span = document.createElement("span");
+      span.textContent = project.name;
+
+      projectDiv.appendChild(span);
+      projectList.appendChild(projectDiv);
     });
 
   document.querySelectorAll(".viewBtn").forEach((btn) => {
