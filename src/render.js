@@ -4,6 +4,7 @@ import {
   initializeDeleteTaskEvent,
   initializeEditTaskEvent,
   handleTaskCheckbox,
+  handleProjectNavigation,
 } from "./event.js";
 
 function createIcon(pathData) {
@@ -78,15 +79,28 @@ function renderNavigation(view) {
   getAllProjects()
     .filter((p) => p.id !== "inbox")
     .forEach((project) => {
-      const projectDiv = document.createElement("div");
-      projectDiv.classList.add("viewBtn");
-      projectDiv.id = project.id;
+      const projectBtn = document.createElement("div");
+      projectBtn.classList.add("viewBtn");
+      projectBtn.id = project.id;
 
       const span = document.createElement("span");
       span.textContent = project.name;
 
-      projectDiv.appendChild(span);
-      projectList.appendChild(projectDiv);
+      const div = document.createElement("div");
+      const editProjectBtn = document.createElement("button");
+      editProjectBtn.classList.add("editProjectBtn");
+      editProjectBtn.appendChild(editIcon());
+
+      const deleteProjectBtn = document.createElement("button");
+      deleteProjectBtn.classList.add("deleteProjectBtn");
+      deleteProjectBtn.appendChild(deleteIcon());
+
+      div.append(editProjectBtn, deleteProjectBtn);
+
+      projectBtn.append(span, div);
+      projectList.appendChild(projectBtn);
+
+      handleProjectNavigation(projectBtn);
     });
 
   document.querySelectorAll(".viewBtn").forEach((btn) => {

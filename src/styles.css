@@ -36,10 +36,6 @@ h1 {
   flex-direction: column;
 }
 
-#projectList div {
-  width: 100%;
-}
-
 h2 {
   font-size: 20px;
 }
@@ -51,7 +47,9 @@ h2 {
 .viewBtn {
   display: flex;
   padding-left: 50px;
+  padding-right: 50px;
   align-items: center;
+  justify-content: space-between;
   background-color: rgb(235, 232, 232);
 }
 
@@ -182,14 +180,17 @@ h2 {
 }
 
 .todoItem label,
-.todoItem div {
+.todoItem div,
+#projectList div {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
 .deleteTaskBtn,
-.editTaskBtn {
+.editTaskBtn,
+.deleteProjectBtn,
+.editProjectBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -198,19 +199,25 @@ h2 {
 }
 
 .deleteTaskBtn svg,
-.editTaskBtn svg {
+.editTaskBtn svg,
+.deleteProjectBtn svg,
+.editProjectBtn svg {
   height: 24px;
   width: 24px;
   fill: gray;
 }
 
 .deleteTaskBtn:hover svg,
-.editTaskBtn:hover svg {
+.editTaskBtn:hover svg,
+.deleteProjectBtn:hover svg,
+.editProjectBtn:hover svg {
   fill: black;
 }
 
 .deleteTaskBtn:active svg,
-.editTaskBtn:active svg {
+.editTaskBtn:active svg,
+.deleteProjectBtn:active svg,
+.editProjectBtn:active svg {
   fill: black;
 }
 

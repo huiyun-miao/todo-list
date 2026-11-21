@@ -9,15 +9,21 @@ import {
   checkTask,
 } from "./taskManager.js";
 
+function handleProjectNavigation(btn) {
+  btn.addEventListener("click", () => {
+    if (btn.id === "today") {
+      updateView({ type: "today" });
+    } else {
+      updateView({ type: "project", projectId: btn.id });
+    }
+    renderApp(getView());
+  });
+}
+
 function initializeNavigationEvents() {
   document.querySelectorAll(".viewBtn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (btn.id === "today") {
-        updateView({ type: "today" });
-      } else {
-        updateView({ type: "project", projectId: btn.id });
-      }
-      renderApp(getView());
+      handleProjectNavigation(btn);
     });
   });
 }
@@ -157,4 +163,5 @@ export {
   initializeDeleteTaskEvent,
   initializeEditTaskEvent,
   handleTaskCheckbox,
+  handleProjectNavigation,
 };
