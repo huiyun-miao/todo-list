@@ -2,6 +2,7 @@ import Task from "./task.js";
 import { isToday } from "date-fns";
 
 let allTasks = [];
+
 let taskFormState = {
   mode: "add",
   currentTask: null,

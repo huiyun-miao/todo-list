@@ -6,6 +6,7 @@ import {
   handleTaskCheckbox,
   handleProjectNavigation,
   handleDeleteProjectEvent,
+  handleEditProjectEvent,
 } from "./event.js";
 
 function createIcon(pathData) {
@@ -91,6 +92,7 @@ function renderNavigation(view) {
       const editProjectBtn = document.createElement("button");
       editProjectBtn.classList.add("editProjectBtn");
       editProjectBtn.appendChild(editIcon());
+      handleEditProjectEvent(editProjectBtn, project);
 
       const deleteProjectBtn = document.createElement("button");
       deleteProjectBtn.classList.add("deleteProjectBtn");
@@ -110,6 +112,15 @@ function renderNavigation(view) {
       view.type === "today" ? view.type === btn.id : view.projectId === btn.id;
     btn.classList.toggle("active", isActive);
   });
+}
+
+function renderProjectForm(projectFormState) {
+  if (projectFormState.mode === "edit") {
+    document.querySelector("#projectFormHeader").textContent = "Edit Project";
+    const projectTitle = document.querySelector("#projectTitle");
+    const currentProject = projectFormState.currentProject;
+    projectTitle.value = currentProject.name;
+  }
 }
 
 function renderTaskForm(taskFormState) {
@@ -155,4 +166,5 @@ export {
   renderApp,
   renderTaskForm,
   removeElementById,
+  renderProjectForm,
 };

@@ -1,9 +1,17 @@
-import { renderApp, renderTaskForm, removeElementById } from "./render.js";
+import {
+  renderApp,
+  renderTaskForm,
+  renderProjectForm,
+  removeElementById,
+} from "./render.js";
 import {
   getView,
   updateView,
   addProject,
   deleteProject,
+  getProjectFormState,
+  updateProjectFormState,
+  editProject,
 } from "./projectManager.js";
 import {
   addTask,
@@ -122,8 +130,14 @@ function handleProjectSubmit(e) {
   const projectDialog = document.querySelector("#projectDialog");
   const formData = new FormData(projectForm);
   const projectTitle = formData.get("projectTitle");
+  const projectFormState = getProjectFormState();
 
-  addProject(projectTitle);
+  if (projectFormState.mode === "add") {
+    addProject(projectTitle);
+  } else {
+    document.querySelector("#projectFormHeader").textContent = "Edit Project";
+    editProject(projectFormState.currentProject.id, projectTitle);
+  }
 
   renderApp(getView());
   projectForm.reset();
@@ -150,19 +164,20 @@ function initializeAddProjectEvent() {
   const projectDialog = document.querySelector("#projectDialog");
 
   addProjectBtn.addEventListener("click", () => {
+    updateProjectFormState({ mode: "add" });
     projectDialog.showModal();
   });
 }
 
-// function handleEditProjectEvent(editTaskBtn, task) {
-//   const taskDialog = document.querySelector("#taskDialog");
+function handleEditProjectEvent(editProjectBtn, project) {
+  const projectDialog = document.querySelector("#projectDialog");
 
-//   editTaskBtn.addEventListener("click", () => {
-//     updateTaskFormState({ mode: "edit", currentTask: task });
-//     renderTaskForm(getTaskFormState());
-//     taskDialog.showModal();
-//   });
-// }
+  editProjectBtn.addEventListener("click", () => {
+    updateProjectFormState({ mode: "edit", currentProject: project });
+    renderProjectForm(getProjectFormState());
+    projectDialog.showModal();
+  });
+}
 
 function handleDeleteProjectEvent(btn, id) {
   btn.addEventListener("click", () => {
@@ -186,4 +201,5 @@ export {
   handleTaskCheckbox,
   handleProjectNavigation,
   handleDeleteProjectEvent,
+  handleEditProjectEvent,
 };

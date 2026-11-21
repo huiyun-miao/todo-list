@@ -2,10 +2,17 @@ import Project from "./project.js";
 import { deleteTaskByProject } from "./taskManager.js";
 
 let allProjects = [];
+
 let currentView = {
   type: "project",
   projectId: "inbox",
 };
+
+let projectFormState = {
+  mode: "add",
+  currentProject: null,
+};
+
 const INBOX_ID = "inbox";
 
 function initializeProjects() {
@@ -47,6 +54,17 @@ function updateView({ type, projectId }) {
   };
 }
 
+function getProjectFormState() {
+  return projectFormState;
+}
+
+function updateProjectFormState({ mode, currentProject = null }) {
+  projectFormState = {
+    mode,
+    currentProject,
+  };
+}
+
 export {
   initializeProjects,
   getAllProjects,
@@ -55,4 +73,6 @@ export {
   addProject,
   deleteProject,
   editProject,
+  getProjectFormState,
+  updateProjectFormState,
 };
