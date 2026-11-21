@@ -1,10 +1,11 @@
 import { getAllTasks, filterTasks } from "./taskManager.js";
 import { getView, getAllProjects } from "./projectManager.js";
 import {
-  initializeDeleteTaskEvent,
-  initializeEditTaskEvent,
+  handleDeleteTaskEvent,
+  handleEditTaskEvent,
   handleTaskCheckbox,
   handleProjectNavigation,
+  handleDeleteProjectEvent,
 } from "./event.js";
 
 function createIcon(pathData) {
@@ -56,13 +57,13 @@ function renderTasks(view) {
     const div = document.createElement("div");
     const editTaskBtn = document.createElement("button");
     editTaskBtn.classList.add("editTaskBtn");
-    initializeEditTaskEvent(editTaskBtn, task);
+    handleEditTaskEvent(editTaskBtn, task);
 
     editTaskBtn.appendChild(editIcon());
 
     const deleteTaskBtn = document.createElement("button");
     deleteTaskBtn.classList.add("deleteTaskBtn");
-    initializeDeleteTaskEvent(deleteTaskBtn);
+    handleDeleteTaskEvent(deleteTaskBtn, task.id);
 
     deleteTaskBtn.appendChild(deleteIcon());
 
@@ -94,6 +95,7 @@ function renderNavigation(view) {
       const deleteProjectBtn = document.createElement("button");
       deleteProjectBtn.classList.add("deleteProjectBtn");
       deleteProjectBtn.appendChild(deleteIcon());
+      handleDeleteProjectEvent(deleteProjectBtn, project.id);
 
       div.append(editProjectBtn, deleteProjectBtn);
 
@@ -138,8 +140,8 @@ function renderTaskForm(taskFormState) {
   dueDateInput.value = `${dueDate.getFullYear()}-${String(dueDate.getMonth() + 1).padStart(2, "0")}-${String(dueDate.getDate()).padStart(2, "0")}`;
 }
 
-function removeTaskElement(taskId) {
-  document.getElementById(taskId).remove();
+function removeElementById(id) {
+  document.getElementById(id).remove();
 }
 
 function renderApp(view) {
@@ -152,5 +154,5 @@ export {
   renderTasks,
   renderApp,
   renderTaskForm,
-  removeTaskElement,
+  removeElementById,
 };

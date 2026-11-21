@@ -1,5 +1,10 @@
-import { renderApp, renderTaskForm, removeTaskElement } from "./render.js";
-import { getView, updateView, addProject } from "./projectManager.js";
+import { renderApp, renderTaskForm, removeElementById } from "./render.js";
+import {
+  getView,
+  updateView,
+  addProject,
+  deleteProject,
+} from "./projectManager.js";
 import {
   addTask,
   deleteTask,
@@ -86,7 +91,7 @@ function initializeAddTaskEvent() {
   });
 }
 
-function initializeEditTaskEvent(editTaskBtn, task) {
+function handleEditTaskEvent(editTaskBtn, task) {
   const taskDialog = document.querySelector("#taskDialog");
 
   editTaskBtn.addEventListener("click", () => {
@@ -96,10 +101,9 @@ function initializeEditTaskEvent(editTaskBtn, task) {
   });
 }
 
-function initializeDeleteTaskEvent(btn) {
+function handleDeleteTaskEvent(btn, id) {
   btn.addEventListener("click", () => {
-    const id = btn.closest("li").id;
-    removeTaskElement(id);
+    removeElementById(id);
     deleteTask(id);
   });
 }
@@ -150,6 +154,23 @@ function initializeAddProjectEvent() {
   });
 }
 
+// function handleEditProjectEvent(editTaskBtn, task) {
+//   const taskDialog = document.querySelector("#taskDialog");
+
+//   editTaskBtn.addEventListener("click", () => {
+//     updateTaskFormState({ mode: "edit", currentTask: task });
+//     renderTaskForm(getTaskFormState());
+//     taskDialog.showModal();
+//   });
+// }
+
+function handleDeleteProjectEvent(btn, id) {
+  btn.addEventListener("click", () => {
+    removeElementById(id);
+    deleteProject(id);
+  });
+}
+
 function initializeEvents() {
   initializeNavigationEvents();
   initializeAddTaskEvent();
@@ -160,8 +181,9 @@ function initializeEvents() {
 
 export {
   initializeEvents,
-  initializeDeleteTaskEvent,
-  initializeEditTaskEvent,
+  handleDeleteTaskEvent,
+  handleEditTaskEvent,
   handleTaskCheckbox,
   handleProjectNavigation,
+  handleDeleteProjectEvent,
 };

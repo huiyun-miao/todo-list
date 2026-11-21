@@ -29,6 +29,10 @@ function deleteTask(taskId) {
   allTasks = allTasks.filter((task) => task.id !== taskId);
 }
 
+function deleteTaskByProject(projectId) {
+  allTasks = allTasks.filter((task) => task.projectId !== projectId);
+}
+
 function editTask(taskId, title, description, dueDate, priority) {
   const task = allTasks.find((task) => task.id === taskId);
   task.title = title;
@@ -88,4 +92,5 @@ export {
   getTaskFormState,
   updateTaskFormState,
   checkTask,
+  deleteTaskByProject,
 };

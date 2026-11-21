@@ -1,4 +1,5 @@
 import Project from "./project.js";
+import { deleteTaskByProject } from "./taskManager.js";
 
 let allProjects = [];
 let currentView = {
@@ -25,6 +26,16 @@ function addProject(name) {
   return newProject;
 }
 
+function deleteProject(projectId) {
+  allProjects = allProjects.filter((project) => project.id !== projectId);
+  deleteTaskByProject(projectId);
+}
+
+function editProject(projectId, name) {
+  const project = allProjects.find((project) => project.id === projectId);
+  project.name = name;
+}
+
 function getView() {
   return currentView;
 }
@@ -36,4 +47,12 @@ function updateView({ type, projectId }) {
   };
 }
 
-export { initializeProjects, getAllProjects, getView, updateView, addProject };
+export {
+  initializeProjects,
+  getAllProjects,
+  getView,
+  updateView,
+  addProject,
+  deleteProject,
+  editProject,
+};
