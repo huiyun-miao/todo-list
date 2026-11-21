@@ -111,6 +111,7 @@ function renderNavigation(view) {
 }
 
 function renderTaskForm(taskFormState) {
+  const dueDateField = document.querySelector("#dueDateField");
   const dueDateInput = document.querySelector("#dueDate");
   let dueDate = new Date();
 
@@ -126,14 +127,12 @@ function renderTaskForm(taskFormState) {
     descriptionInput.value = currentTask.description;
     prioritySelect.value = currentTask.priority;
     dueDate = currentTask.dueDate;
-  } else {
-    const dueDateField = document.querySelector("#dueDateField");
+  }
 
-    if (getView().type === "today") {
-      dueDateField.style.display = "none";
-    } else {
-      dueDateField.style.display = "";
-    }
+  if (getView().type === "today") {
+    dueDateField.style.display = "none";
+  } else {
+    dueDateField.style.display = "";
   }
 
   dueDateInput.value = `${dueDate.getFullYear()}-${String(dueDate.getMonth() + 1).padStart(2, "0")}-${String(dueDate.getDate()).padStart(2, "0")}`;
