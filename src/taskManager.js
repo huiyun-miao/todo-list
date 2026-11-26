@@ -15,6 +15,7 @@ function getAllTasks() {
 function addTask(title, description, dueDate, priority, projectId) {
   const newTask = new Task(title, description, dueDate, priority, projectId);
   allTasks.push(newTask);
+  saveTasksToLocalStorage();
   return newTask;
 }
 
@@ -28,10 +29,12 @@ function filterTasks(allTasks, view) {
 
 function deleteTask(taskId) {
   allTasks = allTasks.filter((task) => task.id !== taskId);
+  saveTasksToLocalStorage();
 }
 
 function deleteTaskByProject(projectId) {
   allTasks = allTasks.filter((task) => task.projectId !== projectId);
+  saveTasksToLocalStorage();
 }
 
 function editTask(taskId, title, description, dueDate, priority) {
@@ -40,6 +43,7 @@ function editTask(taskId, title, description, dueDate, priority) {
   task.description = description;
   task.dueDate = new Date(dueDate);
   task.priority = priority;
+  saveTasksToLocalStorage();
 }
 
 function getTaskFormState() {
@@ -58,31 +62,18 @@ function checkTask(taskId, isChecked) {
   task.completed = isChecked;
 }
 
-// addTask(
-//   "Finish JavaScript project",
-//   "Complete the task manager app and test all functions.",
-//   "2026-11-09",
-//   "high",
-//   "inbox",
-// );
+function saveTasksToLocalStorage() {
+  localStorage.setItem("tasks", JSON.stringify(allTasks));
+}
 
-// addTask(
-//   "Buy groceries",
-//   "Buy milk, eggs, bread, and vegetables.",
-//   "2026-10-29",
-//   "low",
-//   "inbox",
-// );
+function getTasksToLocalStorage() {
+  const tasks = localStorage.getItem("tasks");
+  return JSON.parse(tasks) || [];
+}
 
-// addTask(
-//   "Clean the apartment",
-//   "Vacuum the floors and organize the desk.",
-//   "2026-11-10",
-//   "low",
-//   "inbox",
-// );
-
-// addTask("Exercise", "Go for a 30-minute run.", "2026-10-29", "medium", "inbox");
+function setAllTasks(tasks) {
+  allTasks = tasks;
+}
 
 export {
   getAllTasks,
@@ -94,4 +85,6 @@ export {
   updateTaskFormState,
   checkTask,
   deleteTaskByProject,
+  getTasksToLocalStorage,
+  setAllTasks,
 };

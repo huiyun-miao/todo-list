@@ -30,17 +30,20 @@ function getAllProjects() {
 function addProject(name) {
   const newProject = new Project(name);
   allProjects.push(newProject);
+  saveProjectsToLocalStorage();
   return newProject;
 }
 
 function deleteProject(projectId) {
   allProjects = allProjects.filter((project) => project.id !== projectId);
   deleteTaskByProject(projectId);
+  saveProjectsToLocalStorage();
 }
 
 function editProject(projectId, name) {
   const project = allProjects.find((project) => project.id === projectId);
   project.name = name;
+  saveProjectsToLocalStorage();
 }
 
 function getView() {
@@ -65,6 +68,19 @@ function updateProjectFormState({ mode, currentProject = null }) {
   };
 }
 
+function saveProjectsToLocalStorage() {
+  localStorage.setItem("projects", JSON.stringify(allProjects));
+}
+
+function getProjectsToLocalStorage() {
+  const projects = localStorage.getItem("projects");
+  return JSON.parse(projects) || [];
+}
+
+function setAllProjects(projects) {
+  allProjects = projects;
+}
+
 export {
   initializeProjects,
   getAllProjects,
@@ -75,4 +91,6 @@ export {
   editProject,
   getProjectFormState,
   updateProjectFormState,
+  getProjectsToLocalStorage,
+  setAllProjects,
 };
