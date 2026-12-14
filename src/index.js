@@ -2,15 +2,15 @@ import "./styles.css";
 import {
   initializeProjects,
   getView,
-  getProjectsToLocalStorage,
+  getProjectsFromLocalStorage,
   setAllProjects,
 } from "./projectManager.js";
-import { getTasksToLocalStorage, setAllTasks } from "./taskManager.js";
+import { getTasksFromLocalStorage, setAllTasks } from "./taskManager.js";
 import { initializeEvents } from "./event.js";
 import { renderApp } from "./render.js";
 
-setAllTasks(getTasksToLocalStorage());
-setAllProjects(getProjectsToLocalStorage());
+setAllTasks(getTasksFromLocalStorage());
+setAllProjects(getProjectsFromLocalStorage());
 
 initializeProjects();
 renderApp(getView());

@@ -72,7 +72,7 @@ function saveProjectsToLocalStorage() {
   localStorage.setItem("projects", JSON.stringify(allProjects));
 }
 
-function getProjectsToLocalStorage() {
+function getProjectsFromLocalStorage() {
   const projects = localStorage.getItem("projects");
   return JSON.parse(projects) || [];
 }
@@ -91,6 +91,6 @@ export {
   editProject,
   getProjectFormState,
   updateProjectFormState,
-  getProjectsToLocalStorage,
+  getProjectsFromLocalStorage,
   setAllProjects,
 };

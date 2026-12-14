@@ -66,7 +66,7 @@ function saveTasksToLocalStorage() {
   localStorage.setItem("tasks", JSON.stringify(allTasks));
 }
 
-function getTasksToLocalStorage() {
+function getTasksFromLocalStorage() {
   const tasks = localStorage.getItem("tasks");
   return JSON.parse(tasks) || [];
 }
@@ -85,6 +85,6 @@ export {
   updateTaskFormState,
   checkTask,
   deleteTaskByProject,
-  getTasksToLocalStorage,
+  getTasksFromLocalStorage,
   setAllTasks,
 };
